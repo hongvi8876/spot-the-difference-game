@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Peeks — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='9' fill='%23ffd93b' stroke='%23b3541e' stroke-width='2'/%3E%3Ccircle cx='11' cy='12' r='1.6' fill='%2337474f'/%3E%3Ccircle cx='17' cy='12' r='1.6' fill='%2337474f'/%3E%3Cpath d='M11 17 Q14 20 17 17' stroke='%2337474f' stroke-width='1.8' fill='none'/%3E%3Cline x1='21' y1='21' x2='28' y2='28' stroke='%23b3541e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="title-block">
+      <h1>Twin Peeks</h1>
+      <div id="level-name">Scene 1 of 3 — Sunny Garden</div>
+    </div>
+    <div id="counter">Found 0 / 7 · 7 to go</div>
+    <div id="timer-wrap">
+      <div id="timer-fill"></div>
+      <span id="timer-text">150s</span>
+    </div>
+    <div id="score">Score 0</div>
+    <div id="hints">Hints 3 (H)</div>
+    <div id="level-dots">◉ ○ ○</div>
+  </header>
+
+  <div id="stage">
+    <canvas id="panels" width="1180" height="440"></canvas>
+
+    <div id="menu-overlay" class="overlay">
+      <h2>Twin Peeks</h2>
+      <p class="tagline">Two pictures. Seven sneaky differences. One sharp eye.</p>
+      <p>Study the ORIGINAL on the left and the CHANGED picture on the right.
+      Click a difference on either side to circle it. Find all 7 before the
+      clock runs out, then move on to the next scene — the harbour at dusk,
+      and the cozy kitchen.</p>
+      <p class="keys">Mouse: click a difference &nbsp;·&nbsp; Arrow keys: move the crosshair,
+      Enter: check &nbsp;·&nbsp; H: hint (−50) &nbsp;·&nbsp; R: restart &nbsp;·&nbsp; M: sound</p>
+      <button id="play-button" class="big">Play</button>
+      <button id="how-button">How scoring works</button>
+    </div>
+
+    <div id="how-overlay" class="overlay hidden">
+      <h2>How scoring works</h2>
+      <p>Each difference is worth 100 points, plus 10 more for every find in
+      a row without a miss. A wrong click costs 5 seconds and breaks your
+      streak. A hint costs 50 points and rings one difference in gold for
+      3 seconds. Finishing a scene earns a time bonus of 2 points per
+      second left on the clock.</p>
+      <button id="how-close" class="big" onclick="document.getElementById('how-overlay').classList.add('hidden')">Got it</button>
+    </div>
+
+    <div id="complete-overlay" class="overlay hidden">
+      <h2 id="complete-title">Scene cleared!</h2>
+      <div id="complete-stars">★★★</div>
+      <p id="complete-detail"></p>
+      <button id="next-button" class="big">Next scene (N)</button>
+    </div>
+
+    <div id="victory-overlay" class="overlay hidden">
+      <h2>You found them all!</h2>
+      <div class="stars">★★★</div>
+      <p>Three scenes, twenty-one differences, one very sharp eye.</p>
+      <p id="victory-score">Final score: 0</p>
+      <button id="again-button" class="big">Play again</button>
+      <button id="menu-button">Back to the title</button>
+    </div>
+
+    <div id="timeup-overlay" class="overlay hidden">
+      <h2>Time's up!</h2>
+      <p id="timeup-detail"></p>
+      <p>The differences you missed stay hidden — try the scene again.</p>
+      <button id="retry-button" class="big">Try again (R)</button>
+    </div>
+  </div>
+
+  <footer id="controls">
+    <button id="hint-button">Hint (H) — 3 left</button>
+    <button id="sound-button">Sound: On (M)</button>
+    <button id="restart-button">Restart scene (R)</button>
+    <span id="found-note">Click a difference on either picture.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Twin Peeks — warm paper-and-ink styling for the HUD around the canvas. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3ead8;
+  color: #37474f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#app {
+  width: 1220px;
+  margin: 0 auto;
+  padding: 12px 20px 20px;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fffdf6;
+  border: 2px solid #e0cfa8;
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin-bottom: 12px;
+}
+
+#title-block h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #b3541e;
+  letter-spacing: 0.5px;
+}
+
+#level-name { font-size: 13px; color: #7a6a53; }
+
+#counter {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1565c0;
+  white-space: nowrap;
+}
+
+#timer-wrap {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  background: #e8e0cf;
+  border-radius: 13px;
+  overflow: hidden;
+  min-width: 160px;
+}
+
+#timer-fill {
+  height: 100%;
+  width: 100%;
+  background: #43a047;
+  transition: width 0.2s linear;
+}
+
+#timer-fill.low { background: #e53935; }
+
+#timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #263238;
+}
+
+#score, #hints, #level-dots {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#stage {
+  position: relative;
+  width: 1180px;
+  height: 440px;
+  margin: 0 auto;
+  background: #fffdf6;
+  border: 2px solid #e0cfa8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#panels {
+  display: block;
+  width: 1180px;
+  height: 440px;
+  cursor: crosshair;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 253, 246, 0.94);
+  text-align: center;
+  padding: 24px 90px;
+  z-index: 5;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #b3541e;
+}
+
+.overlay .tagline { font-size: 18px; font-weight: 600; margin: 0; }
+.overlay p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 640px; }
+.overlay .keys { font-size: 13px; color: #7a6a53; }
+
+#complete-stars, .stars {
+  font-size: 34px;
+  color: #f9a825;
+  letter-spacing: 6px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #37474f;
+  background: #fff;
+  border: 2px solid #c9a86a;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #ffecb3; }
+
+button.big {
+  font-size: 19px;
+  padding: 12px 34px;
+  background: #ffb74d;
+  border-color: #b3541e;
+  color: #4e342e;
+}
+
+button.big:hover { background: #ffa726; }
+
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#found-note {
+  flex: 1;
+  text-align: right;
+  font-size: 14px;
+  font-style: italic;
+  color: #6d4c41;
+}
